@@ -155,4 +155,33 @@ router.put('/:organizacionId', ValidateJoi(Schemas.organizacion.update), control
  */
 router.delete('/:organizacionId', controller.deleteOrganizacion);
 
+/**
+ * @openapi
+ * /organizaciones/{organizacionId}/usuarios:
+ *   get:
+ *     summary: Obtiene todos los usuarios que pertenecen a una organización
+ *     tags: [Organizaciones]
+ *     parameters:
+ *       - in: path
+ *         name: organizacionId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ObjectId de la organización
+ *     responses:
+ *       200:
+ *         description: OK
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Usuario'
+ *       404:
+ *         description: No encontrado
+ *       500:
+ *         description: Error interno del servidor
+ */
+router.get('/:organizacionId/usuarios', controller.readUsuariosByOrganizacion);
+
 export default router;

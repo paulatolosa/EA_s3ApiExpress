@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import OrganizacionService from '../services/Organizacion';
+import UsuarioService from '../services/Usuario';
 
 const createOrganizacion = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -51,4 +52,13 @@ const deleteOrganizacion = async (req: Request, res: Response, next: NextFunctio
     }
 };
 
-export default { createOrganizacion, readOrganizacion, readAll, updateOrganizacion, deleteOrganizacion };
+const readUsuariosByOrganizacion = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const usuarios = await UsuarioService.getUsuariosByOrganizacion(req.params.organizacionId);
+        return usuarios ? res.status(200).json(usuarios) : res.status(404).json({ message: 'not found' });
+    } catch (error) {
+        return res.status(500).json({ error });
+    }
+};
+
+export default { createOrganizacion, readOrganizacion, readAll, updateOrganizacion, deleteOrganizacion, readUsuariosByOrganizacion };

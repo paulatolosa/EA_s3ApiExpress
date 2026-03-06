@@ -30,4 +30,9 @@ const deleteUsuario = async (usuarioId: string): Promise<IUsuarioModel | null> =
     return await Usuario.findByIdAndDelete(usuarioId);
 };
 
-export default { createUsuario, getUsuario, getAllUsuarios, updateUsuario, deleteUsuario };
+const getUsuariosByOrganizacion = async (organizacionId: string): Promise<IUsuarioModel[]> => {
+    return await Usuario.find({ organizacion: organizacionId }).populate('organizacion');
+};
+
+
+export default { createUsuario, getUsuario, getAllUsuarios, updateUsuario, deleteUsuario, getUsuariosByOrganizacion};

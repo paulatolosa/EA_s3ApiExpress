@@ -14,7 +14,7 @@ const getOrganizacion = async (organizacionId: string): Promise<IOrganizacionMod
 };
 
 const getAllOrganizaciones = async (): Promise<IOrganizacionModel[]> => {
-    return await Organizacion.find();
+    return await Organizacion.find().populate('misUsuarios');
 };
 
 const updateOrganizacion = async (organizacionId: string, data: Partial<IOrganizacion>): Promise<IOrganizacionModel | null> => {
