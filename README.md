@@ -1,3 +1,13 @@
+# EXERCICI SEMINARI
+
+referències materials consultats:
+https://youtu.be/72_5_YuDCNA?si=ev5ek2u5rjWQEqaf
+
+codi assistit per IA:
+routes/Organizacion.ts --> codi del swagger amb gemini
+ajuda gemini per entendre quins fitxers tocar, quins no i perque
+
+
 # Express API — Mongoose + TypeScript In Depth
 
 API REST construida con **Node.js**, **Express**, **TypeScript** y **Mongoose** que gestiona dos entidades principales: `Organizacion` y `Usuario`.
